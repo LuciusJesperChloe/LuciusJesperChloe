@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/banner-8b9872dc41.svg" width="100%" alt="Welcome to Lucius Jesper Chloe's Hub" />
+  <img src="assets/banner-fb96398131.svg" width="100%" alt="Welcome to Lucius Jesper Chloe's Hub" />
 </p>
 
 <p align="center">
-  <img src="assets/kpis-c13719a347.svg" width="100%" alt="Repositories, stars, followers and years on GitHub" />
+  <img src="assets/kpis-73fceaa2be.svg" width="100%" alt="Repositories, stars, followers and years on GitHub" />
 </p>
 
 <p align="center">
