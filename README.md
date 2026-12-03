@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner-d932bb5187.svg" width="100%" alt="Welcome to Lucius Jesper Chloe's Hub" />
+  <img src="assets/banner-45b010c890.svg" width="100%" alt="Welcome to Lucius Jesper Chloe's Hub" />
 </p>
 
 <p align="center">
