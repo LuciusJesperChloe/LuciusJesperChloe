@@ -1,11 +1,20 @@
 <p align="center">
-  <img src="assets/banner-3978f7f747.svg" width="100%" alt="Welcome to Lucius Jesper Chloe's Hub" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark-3978f7f747.svg" />
+    <img src="assets/banner-light-7adea15c90.svg" width="100%" alt="Welcome to Lucius Jesper Chloe's Hub" />
+  </picture>
 </p>
 
 <p align="center">
-  <img src="assets/kpis-47e4248360.svg" width="100%" alt="Repositories, stars, followers and years on GitHub" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/kpis-dark-47e4248360.svg" />
+    <img src="assets/kpis-light-d7346084eb.svg" width="100%" alt="Repositories, stars, followers and years on GitHub" />
+  </picture>
 </p>
 
 <p align="center">
-  <img src="assets/languages-3132798295.svg" width="100%" alt="Languages across public repositories" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark-3132798295.svg" />
+    <img src="assets/languages-light-147aafd77c.svg" width="100%" alt="Languages across public repositories" />
+  </picture>
 </p>

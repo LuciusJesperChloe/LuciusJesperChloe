@@ -15,15 +15,15 @@ const LOGIN = config.login;
 const TOKEN = process.env.GITHUB_TOKEN || '';
 const OUT = 'assets';
 
-// ---------- theme: dark, monochrome; colour only for languages ----------
-const T = {
-  font: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif",
-  card: '#0a0a0a',
-  border: '#1f1f1f',
-  text: '#ededed',
-  muted: '#a1a1a1',
-  faint: '#6b6b6b',
+// ---------- themes: monochrome; colour only for languages ----------
+// Every card is drawn once per theme. The README shows the one that matches the
+// viewer's GitHub theme through <picture> + prefers-color-scheme.
+const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
+const THEMES = {
+  dark: { font: FONT, card: '#0a0a0a', border: '#1f1f1f', text: '#ededed', muted: '#a1a1a1', faint: '#6b6b6b', other: '#525252' },
+  light: { font: FONT, card: '#ffffff', border: '#e5e5e5', text: '#171717', muted: '#525252', faint: '#737373', other: '#a3a3a3' },
 };
+let T = THEMES.dark; // the theme being drawn; set before each card is built
 
 // GitHub linguist colours for common languages; anything else is grey.
 const LANG_COLORS = {
@@ -129,7 +129,7 @@ function languagesCard(langs) {
   // Stacked bar; slivers under 0.5% are folded into "Other" so the bar stays readable.
   const shown = langs.filter((l) => l.bytes / total >= 0.005);
   const other = total - shown.reduce((s, l) => s + l.bytes, 0);
-  const parts = [...shown.map((l) => ({ ...l, color: langColor(l.name) })), ...(other > 0 ? [{ name: 'Other', bytes: other, color: '#525252' }] : [])];
+  const parts = [...shown.map((l) => ({ ...l, color: langColor(l.name) })), ...(other > 0 ? [{ name: 'Other', bytes: other, color: T.other }] : [])];
   const barW = W - pad * 2, gap = 2;
   let x = pad;
   const bar = parts.map((p, i) => {
@@ -178,20 +178,27 @@ const stats = {
   years,
 };
 
-// Each card is saved as <name>-<content hash>.svg and the README points at that file.
+// Each card is saved as <name>-<theme>-<content hash>.svg and the README points at that file.
 // A changed card gets a new file name, so neither browsers nor GitHub's image cache can
 // keep showing the old one; an unchanged card keeps its name, so no commit is made.
 await mkdir(OUT, { recursive: true });
-const cards = { banner: bannerCard(user, now), kpis: kpiCard(stats), languages: languagesCard(langs) };
+const builders = { banner: () => bannerCard(user, now), kpis: () => kpiCard(stats), languages: () => languagesCard(langs) };
 const existing = await readdir(OUT);
 let readme = await readFile('README.md', 'utf8');
-for (const [name, content] of Object.entries(cards)) {
-  const file = `${name}-${createHash('sha256').update(content).digest('hex').slice(0, 10)}.svg`;
-  await writeFile(`${OUT}/${file}`, content);
-  for (const old of existing) {
-    if (old !== file && new RegExp(`^${name}(-[0-9a-f]{10})?\\.svg$`).test(old)) await rm(`${OUT}/${old}`);
+for (const [name, build] of Object.entries(builders)) {
+  const keep = [];
+  for (const theme of Object.keys(THEMES)) {
+    T = THEMES[theme];
+    const content = build();
+    const file = `${name}-${theme}-${createHash('sha256').update(content).digest('hex').slice(0, 10)}.svg`;
+    await writeFile(`${OUT}/${file}`, content);
+    keep.push(file);
+    readme = readme.replace(new RegExp(`assets/${name}-${theme}(-[0-9a-f]{10})?\\.svg(\\?v=[0-9a-f]+)?`, 'g'), `${OUT}/${file}`);
   }
-  readme = readme.replace(new RegExp(`assets/${name}(-[0-9a-f]{10})?\\.svg(\\?v=[0-9a-f]+)?`, 'g'), `${OUT}/${file}`);
+  // Remove older copies, including the single-theme files from before themes existed.
+  for (const old of existing) {
+    if (!keep.includes(old) && new RegExp(`^${name}(-(dark|light))?(-[0-9a-f]{10})?\\.svg$`).test(old)) await rm(`${OUT}/${old}`);
+  }
 }
 await writeFile('README.md', readme);
 console.log(JSON.stringify({ ...stats, languages: langs.length }));
