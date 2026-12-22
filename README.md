@@ -7,8 +7,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/kpis-dark-47e4248360.svg" />
-    <img src="assets/kpis-light-d7346084eb.svg" width="100%" alt="Repositories, stars, followers and years on GitHub" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/kpis-dark-f48c7222ac.svg" />
+    <img src="assets/kpis-light-01a128a1ea.svg" width="100%" alt="Repositories, stars, followers and years on GitHub" />
   </picture>
 </p>
 
