@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark-ea7458161b.svg" />
-    <img src="assets/banner-light-5c96724255.svg" width="100%" alt="Welcome to Lucius Jesper Chloe's Hub" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark-902aa7b842.svg" />
+    <img src="assets/banner-light-182c39dab5.svg" width="100%" alt="Welcome to Lucius Jesper Chloe's Hub" />
   </picture>
 </p>
 
