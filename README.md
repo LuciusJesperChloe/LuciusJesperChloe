@@ -14,7 +14,7 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark-c169a1a21d.svg" />
-    <img src="assets/languages-light-53c5c41122.svg" width="100%" alt="Languages across public repositories" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark-f64a4b8630.svg" />
+    <img src="assets/languages-light-6ba9a89dc4.svg" width="100%" alt="Languages across public repositories" />
   </picture>
 </p>
